@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import shutil
+import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, List, Optional, Set
-
-import tomllib
+from typing import TYPE_CHECKING, Any, Iterable, List, Optional, Set
 
 from .processors import ProcessorManager, UrlItem
 from .utils import ItemPaths, domain_from_url
+
+if TYPE_CHECKING:
+    from .config import DropSyncConfig
 
 
 @dataclass(slots=True)

@@ -7,7 +7,7 @@ import logging
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, List, Sequence
+from typing import List, Sequence
 
 from .config import ConfigManager, DropSyncConfig
 from .utils import ItemPaths, write_text_file
@@ -133,7 +133,12 @@ class ProcessorManager:
                     return None
                 return ProcessorJob(
                     name="monolith",
-                    command=[*cfg.processors.monolith.command, item.url, "-o", str(item.paths.singlefile)],
+                    command=[
+                        *cfg.processors.monolith.command,
+                        item.url,
+                        "-o",
+                        str(item.paths.singlefile),
+                    ],
                     cwd=item.paths.stub.parent,
                 )
             case "yt-dlp":

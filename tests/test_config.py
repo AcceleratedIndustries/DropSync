@@ -1,14 +1,11 @@
 from __future__ import annotations
 
-import os
-from pathlib import Path
-
 from dropsync.config import ConfigManager, DropSyncConfig
 
 
 def test_env_overrides_root(tmp_path, monkeypatch):
     config_path = tmp_path / "config.toml"
-    config_path.write_text("root = \"~/Example\"")
+    config_path.write_text('root = "~/Example"')
 
     root = tmp_path / "root"
     monkeypatch.setenv("DROPSYNC_CONFIG", str(config_path))

@@ -1,5 +1,9 @@
 """DBus integration for DropSync."""
 
+# dbus-next reads DBus type signatures ("s", "a{sv}") from the annotations, which are
+# not Python types.
+# mypy: disable-error-code="name-defined,valid-type"
+
 from __future__ import annotations
 
 import asyncio

@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from dropsync.config import DropSyncConfig
-from dropsync.rules import ItemContext, Rule, RuleApplication, RuleEngine, load_rules, organize_once
+from dropsync.rules import ItemContext, Rule, RuleEngine, load_rules, organize_once
 
 
 class DummyProcessorManager:
@@ -47,7 +47,7 @@ def test_organize_moves_and_schedules(tmp_path):
 
     rules_file = rules_dir / "rules.toml"
     rules_file.write_text(
-        "[[rules]]\n" "domain = [\"youtube.com\"]\n" "type = \"video\"\n" "move_to = \"media\"\n"
+        "[[rules]]\n" 'domain = ["youtube.com"]\n' 'type = "video"\n' 'move_to = "media"\n'
     )
 
     config = DropSyncConfig.model_validate({"root": str(root)})

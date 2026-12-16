@@ -20,7 +20,6 @@ from .config import ConfigManager, DropSyncConfig
 from .processors import ProcessorManager, UrlItem
 from .rules import ItemContext, RuleApplication, RuleEngine, load_rules
 from .utils import (
-    ItemPaths,
     build_front_matter,
     build_item_paths,
     decode_base64_to_file,
@@ -109,7 +108,9 @@ class Collector:
         timestamp = utc_timestamp()
         domain = domain_from_url(str(payload.url))
         item_type = infer_item_type_from_url(domain)
-        title, title_source = await resolve_title(str(payload.url), payload.title, cfg.filename_max_length)
+        title, title_source = await resolve_title(
+            str(payload.url), payload.title, cfg.filename_max_length
+        )
         initial_paths = build_item_paths(cfg.subdirectory_path("links"), timestamp, title)
         rule_application = self._apply_rules(initial_paths.stub, domain, item_type)
         base_dir = cfg.subdirectory_path(rule_application.move_to or "links")
@@ -162,7 +163,7 @@ class Collector:
         base_dir = cfg.subdirectory_path("notes")
         path = build_item_paths(base_dir, timestamp, title).stub
 
-        metadata = {
+        metadata: dict[str, Any] = {
             "title": title,
             "kind": "note",
             "type": "note",
@@ -185,7 +186,7 @@ class Collector:
         base_dir = cfg.subdirectory_path("code")
         path = build_item_paths(base_dir, timestamp, title).stub
 
-        metadata = {
+        metadata: dict[str, Any] = {
             "title": title,
             "kind": "code",
             "type": payload.lang or "code",
@@ -299,7 +300,9 @@ def create_app() -> FastAPI:
         return response
 
     @app.post("/url", response_model=ItemResponse)
-    async def post_url(payload: UrlPayload, collector: Collector = Depends(get_collector)) -> ItemResponse:
+    async def post_url(
+        payload: UrlPayload, collector: Collector = Depends(get_collector)
+    ) -> ItemResponse:
         saved = await collector.save_url(payload)
         return ItemResponse(
             path=str(saved.path),
@@ -308,17 +311,23 @@ def create_app() -> FastAPI:
         )
 
     @app.post("/note", response_model=ItemResponse)
-    async def post_note(payload: NotePayload, collector: Collector = Depends(get_collector)) -> ItemResponse:
+    async def post_note(
+        payload: NotePayload, collector: Collector = Depends(get_collector)
+    ) -> ItemResponse:
         saved = await collector.save_note(payload)
         return ItemResponse(path=str(saved.path), type=saved.item_type, processors=[])
 
     @app.post("/code", response_model=ItemResponse)
-    async def post_code(payload: CodePayload, collector: Collector = Depends(get_collector)) -> ItemResponse:
+    async def post_code(
+        payload: CodePayload, collector: Collector = Depends(get_collector)
+    ) -> ItemResponse:
         saved = await collector.save_code(payload)
         return ItemResponse(path=str(saved.path), type=saved.item_type, processors=[])
 
     @app.post("/file", response_model=ItemResponse)
-    async def post_file(payload: FilePayload, collector: Collector = Depends(get_collector)) -> ItemResponse:
+    async def post_file(
+        payload: FilePayload, collector: Collector = Depends(get_collector)
+    ) -> ItemResponse:
         saved = await collector.save_file(payload)
         return ItemResponse(path=str(saved.path), type=saved.item_type, processors=[])
 

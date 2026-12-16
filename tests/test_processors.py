@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 
 from dropsync.config import ConfigManager
@@ -14,7 +12,7 @@ def processor_manager(tmp_path, monkeypatch):
     config_path = tmp_path / "config.toml"
     root = tmp_path / "root"
     root.mkdir()
-    config_path.write_text(f"root = \"{root}\"\n")
+    config_path.write_text(f'root = "{root}"\n')
     monkeypatch.setenv("DROPSYNC_CONFIG", str(config_path))
 
     manager = ConfigManager()
