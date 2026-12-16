@@ -17,7 +17,8 @@ from rich.table import Table
 from .config import ConfigManager
 from .dbus_service import DropSyncDBusService
 from .rules import organize_once
-from .server import app as fastapi_app, app_state
+from .server import app as fastapi_app
+from .server import app_state
 
 console = Console()
 app = typer.Typer(help="DropSync command-line interface")
@@ -105,7 +106,9 @@ def doctor() -> None:
 
 
 @config_cli.command("init")
-def config_init(force: bool = typer.Option(False, "--force", help="Overwrite existing config")) -> None:
+def config_init(
+    force: bool = typer.Option(False, "--force", help="Overwrite existing config")
+) -> None:
     """Create a default configuration file."""
 
     manager = ConfigManager()
@@ -131,7 +134,9 @@ def organize(force: bool = typer.Option(False, help="Force re-run of processors"
 
     config = app_state.config_manager.config
     app_state.collector.update_rules()
-    actions = organize_once(config, app_state.collector.rule_engine, app_state.processor_manager, force=force)
+    actions = organize_once(
+        config, app_state.collector.rule_engine, app_state.processor_manager, force=force
+    )
     if not actions:
         console.print("[green]No actions needed[/green]")
         return

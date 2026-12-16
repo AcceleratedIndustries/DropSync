@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import importlib
-from pathlib import Path
 
 import httpx
 import pytest
@@ -11,7 +10,7 @@ import pytest
 async def test_post_url_creates_stub(tmp_path, monkeypatch):
     config_path = tmp_path / "config.toml"
     root = tmp_path / "Collect"
-    config_path.write_text(f"root = \"{root}\"\n")
+    config_path.write_text(f'root = "{root}"\n')
     monkeypatch.setenv("DROPSYNC_CONFIG", str(config_path))
     monkeypatch.setenv("DROPSYNC_ROOT", str(root))
 

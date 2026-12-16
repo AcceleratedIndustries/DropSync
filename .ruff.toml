@@ -1,6 +1,17 @@
 line-length = 100
+
+[lint]
 ignore = ["E501"]
 select = ["E", "F", "B", "W", "I", "N"]
+
+[lint.flake8-bugbear]
+# FastAPI resolves Depends(...) per request; a call in the default is the intended pattern.
+extend-immutable-calls = ["fastapi.Depends"]
+
+[lint.per-file-ignores]
+# dbus-next reads DBus type signatures from string annotations ("s", "a{sv}"),
+# and DBus method and signal names are CamelCase by the DBus spec.
+"dropsync/dbus_service.py" = ["F821", "F722", "N802"]
 
 [format]
 quote-style = "double"

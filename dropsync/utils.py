@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import base64
 import hashlib
 import re
@@ -10,11 +9,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any, Iterable, Optional
+from typing import Any, Optional
 from urllib.parse import urlparse
 
 import httpx
-
 
 SAFE_FILENAME_PATTERN = re.compile(r"[^\w\s._-]")
 MULTISPACE_PATTERN = re.compile(r"\s+")
@@ -70,7 +68,7 @@ def sanitize_title(raw_title: str, max_length: int = 120) -> str:
     title = title.replace("\\", "-")
     title = title.strip(" .-")
     if len(title) > max_length:
-        title = title[: max_length].rstrip()
+        title = title[:max_length].rstrip()
     return title or "untitled"
 
 

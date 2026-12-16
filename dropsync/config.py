@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import os
+import tomllib
 from pathlib import Path
 from typing import Any, Dict, Optional
-import tomllib
+
 from pydantic import BaseModel, Field, ValidationError
+
 
 def _expand_path(value: str | Path) -> Path:
     path = Path(value).expanduser()
@@ -30,9 +32,7 @@ class ProcessorConfig(BaseModel):
 
 class ProcessorsConfig(BaseModel):
     readability: ProcessorConfig = Field(
-        default_factory=lambda: ProcessorConfig(
-            enabled=True, command=["readability-cli"]
-        )
+        default_factory=lambda: ProcessorConfig(enabled=True, command=["readability-cli"])
     )
     monolith: ProcessorConfig = Field(
         default_factory=lambda: ProcessorConfig(
