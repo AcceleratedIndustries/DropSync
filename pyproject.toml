@@ -91,3 +91,7 @@ python_version = "3.11"
 strict = false
 warn_unused_ignores = true
 
+
+[tool.uv]
+# Resolve only releases at least a week old: most malicious releases are pulled within days.
+exclude-newer = "7 days"
